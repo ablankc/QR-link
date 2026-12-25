@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2f6f5">
 <meta name="format-detection" content="telephone=no,email=no,address=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://photon.komoot.io; img-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>QR link</title>
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><link rel="icon" href="icon192.png">
 <link rel="stylesheet" href="style.css">
@@ -18,10 +18,17 @@
 <button id="photo">사진에서 읽기</button><input hidden id="file" type="file" accept="image/*">
 </section>
 <section><label><input type="checkbox" id="loc"> 현재 위치 기록</label><p>허용하면 위도와 경도를 저장해요. Wi-Fi 비밀번호나 인증 정보도 QR 원문에 포함될 수 있어요.</p>
+<label><input type="checkbox" id="address" disabled> 도로명 주소 자동 조회</label>
+<p>새 기록의 좌표를 Photon에 전송합니다. QR 내용은 전송하지 않아요. 주소는 근사치이며 조회가 안 되면 좌표만 남아요. © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 기여자</a></p>
 <details><summary>직접 입력</summary><textarea id="input" placeholder="주소 또는 텍스트" aria-label="QR 내용"></textarea><button id="save">확인 및 저장</button></details></section>
 </div>
 <section id="camera" hidden><video playsinline muted autoplay></video><p>QR 하나만 화면 중앙에 비춰 주세요.</p><button id="stop">닫기</button></section>
 <section id="result" hidden><small id="format"></small><h2 id="host"></h2><pre id="raw"></pre><p id="flags"></p><p id="meta"></p><button class="primary" id="share">메모로 공유</button><button id="again">처음으로</button></section>
-<section hidden id="history"><h2>이 기기의 기록</h2><div id="list"></div><button id="clear">기록 모두 삭제</button><button id="back">처음으로</button></section>
+<section hidden id="history"><h2>이 기기의 기록</h2><p id="usage"></p>
+<button class="primary" id="backup">전체 기록 메모로 백업</button>
+<button id="csv">전체 CSV 저장</button>
+<p>공유 화면에서 메모를 선택하고 저장하세요. 검색과 관계없이 위치와 비밀번호 등 원문 전체가 포함됩니다.</p>
+<input id="search" type="search" placeholder="날짜, 장소, 포맷, 내용 검색" aria-label="기록 검색">
+<p id="matches"></p><div id="list"></div><button id="more">50건 더 보기</button><button id="clear">기록 모두 삭제</button><button id="back">처음으로</button></section>
 <p id="message" role="status"></p><footer id="offline"></footer>
 </main><script src="jsQR.js"></script><script src="app.js"></script></html>
