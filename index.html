@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f5">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>QR link</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><link rel="icon" href="icon192.png">
+<link rel="stylesheet" href="style.css">
+<main>
+<header><img src="icon180.png" alt="" width="46" height="46"><h1>QR link</h1><button id="log">기록 0</button></header>
+<div id="home">
+<section class="hero">
+<svg width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 23V13Q6 6 13 6H23 M65 6H75Q82 6 82 13V23 M82 65V75Q82 82 75 82H65 M23 82H13Q6 82 6 75V65"/><path d="M21 21h15v15H21zM52 21h15v15H52zM21 52h15v15H21zM51 51h6v7h10m-16 9h3m13 0h1"/></svg>
+<h2>QR 내용 확인</h2>
+<p>링크를 열지 않고 읽어요.<br>인식한 내용은 이 기기에 자동 저장돼요.</p>
+<button class="primary" id="scan">카메라로 스캔</button>
+<button id="photo">사진에서 읽기</button><input hidden id="file" type="file" accept="image/*">
+</section>
+<section><label><input type="checkbox" id="loc"> 현재 위치 기록</label><p>허용하면 위도와 경도를 저장해요. Wi-Fi 비밀번호나 인증 정보도 QR 원문에 포함될 수 있어요.</p>
+<details><summary>직접 입력</summary><textarea id="input" placeholder="주소 또는 텍스트" aria-label="QR 내용"></textarea><button id="save">확인 및 저장</button></details></section>
+</div>
+<section id="camera" hidden><video playsinline muted autoplay></video><p>QR 하나만 화면 중앙에 비춰 주세요.</p><button id="stop">닫기</button></section>
+<section id="result" hidden><small id="format"></small><h2 id="host"></h2><pre id="raw"></pre><p id="flags"></p><p id="meta"></p><button class="primary" id="share">메모로 공유</button><button id="again">처음으로</button></section>
+<section hidden id="history"><h2>이 기기의 기록</h2><div id="list"></div><button id="clear">기록 모두 삭제</button><button id="back">처음으로</button></section>
+<p id="message" role="status"></p><footer id="offline"></footer>
+</main><script src="jsQR.js"></script><script src="app.js"></script></html>
